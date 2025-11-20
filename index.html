@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปารณีย์หมี่โคราช - ต้นตำรับความอร่อย</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', // Blue 50
+                            100: '#dbeafe', // Blue 100
+                            200: '#bfdbfe', // Blue 200
+                            300: '#93c5fd', // Blue 300
+                            500: '#3b82f6', // Blue 500
+                            600: '#2563eb', // Blue 600
+                            700: '#1d4ed8', // Blue 700
+                            800: '#1e40af', // Blue 800
+                            900: '#1e3a8a', // Blue 900
+                            950: '#172554', // Blue 950
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="bg-brand-50 font-sans text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2 group">
+                <div class="bg-brand-600 text-white p-2 rounded-lg group-hover:bg-brand-700 transition">
+                    <i data-lucide="utensils-crossed"></i>
+                </div>
+                <span class="text-xl font-bold text-brand-900">ปารณีย์<span class="text-brand-600">หมี่โคราช</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-gray-600 hover:text-brand-600 font-medium transition">หน้าแรก</a>
+                <a href="#highlight" class="text-gray-600 hover:text-brand-600 font-medium transition">จุดเด่น</a>
+                <a href="#products" class="text-gray-600 hover:text-brand-600 font-medium transition">สินค้า</a>
+                <a href="#contact" class="bg-brand-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-brand-700 transition shadow-lg hover:shadow-brand-500/30 flex items-center gap-2">
+                    <i data-lucide="shopping-bag" size="18"></i> สั่งซื้อเลย
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMenu()" class="md:hidden text-gray-600 hover:text-brand-600">
+                <i data-lucide="menu" size="28"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg">
+            <a href="#home" class="block text-gray-700 hover:text-brand-600" onclick="toggleMenu()">หน้าแรก</a>
+            <a href="#highlight" class="block text-gray-700 hover:text-brand-600" onclick="toggleMenu()">จุดเด่น</a>
+            <a href="#products" class="block text-gray-700 hover:text-brand-600" onclick="toggleMenu()">สินค้า</a>
+            <a href="#reviews" class="block text-gray-700 hover:text-brand-600" onclick="toggleMenu()">รีวิว</a>
+            <a href="#contact" class="block text-brand-600 font-bold" onclick="toggleMenu()">สั่งซื้อสินค้า</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 opacity-10 transform translate-x-1/4 -translate-y-1/4">
+             <!-- Decorative Circle -->
+            <div class="w-[600px] h-[600px] rounded-full bg-brand-500 blur-3xl"></div>
+        </div>
+
+        <div class="container mx-auto px-4 flex flex-col-reverse lg:flex-row items-center gap-12">
+            <!-- Text Content -->
+            <div class="lg:w-1/2 text-center lg:text-left space-y-6">
+                <span class="inline-block bg-brand-100 text-brand-700 px-4 py-1 rounded-full text-sm font-semibold tracking-wide mb-2">
+                    🔥 อร่อย ต้องลอง
+                </span>
+                <h1 class="text-4xl lg:text-6xl font-bold leading-tight text-brand-900">
+                    ปารณีย์หมี่โคราช <br>
+                    <span class="text-brand-600">ของฝากจากโคราช</span>
+                </h1>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                    เส้นเหนียวนุ่ม น้ำซอสเข้มข้น กลมกล่อมโดยไม่ต้องปรุงเพิ่ม 
+                    มีให้เลือกถึง 4 รสชาติความอร่อย ทำเองง่ายๆ ที่บ้านภายใน 5 นาที
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a href="#products" class="bg-brand-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-700 transition shadow-xl hover:shadow-brand-500/40 flex items-center justify-center gap-2">
+                        ดูราคาโปรโมชั่น <i data-lucide="arrow-right"></i>
+                    </a>
+                    <a href="#highlight" class="border-2 border-brand-200 text-brand-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-50 transition flex items-center justify-center">
+                        ดูความพิเศษ
+                    </a>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="pt-8 flex items-center justify-center lg:justify-start gap-6 text-gray-500 text-sm">
+                    <div class="flex items-center gap-1"><i data-lucide="check-circle" class="text-green-500" size="16"></i> ไม่ใส่สารกันบูด</div>
+                    <div class="flex items-center gap-1"><i data-lucide="check-circle" class="text-green-500" size="16"></i> ไม่แต่งกลิ่น ไม่ใส่สี</div>
+                    <div class="flex items-center gap-1"><i data-lucide="check-circle" class="text-green-500" size="16"></i> ไม่ใส่วัตถุเจือปนอาหาร</div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="lg:w-1/2 relative group">
+                <div class="relative z-10 transform transition duration-500 group-hover:scale-105">
+                    <!-- Placeholder for Product Image -->
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="ปารณีย์หมี่โคราช" 
+                         class="rounded-3xl shadow-2xl border-4 border-white w-full object-cover h-[400px] lg:h-[500px]">
+                     
+                     <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg flex items-center gap-3 animate-bounce duration-[3000ms]">
+                        <div class="bg-green-100 p-2 rounded-full text-green-600">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">ทำง่ายเพียง</p>
+                            <p class="font-bold text-brand-900">5 นาที เสร็จ!</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Background Blob -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-200 rounded-full filter blur-3xl -z-0 opacity-50"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlight" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-brand-900 mb-4">ทำไมต้องปารณีย์หมี่โคราช?</h2>
+                <div class="h-1 w-20 bg-brand-500 mx-auto rounded"></div>
+                <p class="mt-4 text-gray-600">คัดสรรวัตถุดิบที่ดีที่สุด เพื่อส่งมอบรสชาติแบบดั้งเดิมให้คุณ</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-2xl bg-brand-50 hover:bg-brand-100 transition duration-300 text-center group">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md group-hover:scale-110 transition">
+                        <i data-lucide="flame" class="text-brand-600" size="32"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-3">น้ำซอสสูตรเข้มข้น</h3>
+                    <p class="text-gray-600">รสชาติจัดจ้าน กลมกล่อม เคี่ยวด้วยเตาถ่านแบบโบราณ กลิ่นหอมเป็นเอกลักษณ์</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-2xl bg-brand-50 hover:bg-brand-100 transition duration-300 text-center group">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md group-hover:scale-110 transition">
+                        <i data-lucide="wheat" class="text-brand-600" size="32"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-3">เส้นเหนียวนุ่มพิเศษ</h3>
+                    <p class="text-gray-600">เส้นหมี่ตะคุแท้ ผลิตใหม่วันต่อวัน ตากแดดธรรมชาติ ไม่เละเมื่อนำไปผัด</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-2xl bg-brand-50 hover:bg-brand-100 transition duration-300 text-center group">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md group-hover:scale-110 transition">
+                        <i data-lucide="heart-handshake" class="text-brand-600" size="32"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-3">สะอาด ปลอดภัย</h3>
+                    <p class="text-gray-600">ผลิตในโรงงานที่ได้มาตรฐาน ไม่ใส่วัตถุกันเสีย บรรจุซองซีลอย่างดี</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-brand-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-brand-600 font-semibold tracking-wider uppercase">Our Flavors</span>
+                <h2 class="text-3xl font-bold text-brand-900 mt-2">4 รสชาติความอร่อย</h2>
+                <p class="text-gray-500 mt-2">เลือกความอร่อยที่ใช่ ในสไตล์ที่คุณชอบ</p>
+            </div>
+
+            <!-- Flavor Variants Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-20">
+                <!-- Green: Less Spicy -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-b-4 border-green-500 hover:-translate-y-2 transition duration-300">
+                    <div class="h-24 bg-green-100 flex items-center justify-center">
+                        <i data-lucide="leaf" class="text-green-600 w-10 h-10"></i>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gray-800">รสเผ็ดน้อย</h3>
+                        <p class="text-green-600 text-sm font-semibold mb-2">(ซองสีเขียว)</p>
+                        <p class="text-gray-500 text-sm">กลมกล่อม เด็กทานได้ ผู้ใหญ่ทานดี ไม่เผ็ดจนเกินไป</p>
+                    </div>
+                </div>
+
+                <!-- Pink: Medium Spicy -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-b-4 border-pink-500 hover:-translate-y-2 transition duration-300">
+                    <div class="h-24 bg-pink-100 flex items-center justify-center">
+                        <i data-lucide="flame" class="text-pink-500 w-10 h-10"></i>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gray-800">รสเผ็ดกลาง</h3>
+                        <p class="text-pink-500 text-sm font-semibold mb-2">(ซองสีชมพู)</p>
+                        <p class="text-gray-500 text-sm">รสต้นตำรับ ความเผ็ดกำลังดี หอมเครื่องเทศสูตรดั้งเดิม</p>
+                    </div>
+                </div>
+
+                <!-- Red: Very Spicy -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-b-4 border-red-600 hover:-translate-y-2 transition duration-300">
+                    <div class="h-24 bg-red-100 flex items-center justify-center">
+                        <div class="flex">
+                            <i data-lucide="flame" class="text-red-600 w-8 h-8"></i>
+                            <i data-lucide="flame" class="text-red-600 w-8 h-8 -ml-3"></i>
+                        </div>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gray-800">รสเผ็ดมาก</h3>
+                        <p class="text-red-600 text-sm font-semibold mb-2">(ซองสีแดง)</p>
+                        <p class="text-gray-500 text-sm">จัดจ้านถึงใจ สำหรับคนชอบรสแซ่บซี๊ด ต้องลอง!</p>
+                    </div>
+                </div>
+
+                <!-- Brown/Yellow: Pad Thai -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-b-4 border-yellow-600 hover:-translate-y-2 transition duration-300">
+                    <div class="h-24 bg-yellow-100 flex items-center justify-center">
+                        <i data-lucide="utensils" class="text-yellow-700 w-10 h-10"></i>
+                    </div>
+                    <div class="p-5 text-center">
+                        <h3 class="font-bold text-lg text-gray-800">ผัดไทย</h3>
+                        <p class="text-yellow-700 text-sm font-semibold mb-2">(ซองสีน้ำตาล/เหลือง)</p>
+                        <p class="text-gray-500 text-sm">หอมน้ำมะขามเปียก รสหวานอมเปรี้ยว สไตล์ผัดไทยแท้ๆ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Packages -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-brand-900">โปรโมชั่นสุดคุ้ม</h2>
+                <p class="text-gray-500 mt-2">สั่งเป็นชุดคุ้มกว่า! คละรสชาติได้ตามใจชอบ</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col">
+                    <div class="h-48 bg-gray-200 relative">
+                         <img src="https://images.unsplash.com/photo-1626804475297-411dbe631511?auto=format&fit=crop&w=600&q=80" alt="ชุดทดลอง" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-800">ชุดทดลองชิม</h3>
+                        <p class="text-gray-500 mb-4">เลือกได้ 1 รสชาติที่อยากลอง</p>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-3xl font-bold text-brand-600">35.-</span>
+                            <span class="text-gray-400">/ ห่อ</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> เส้นหมี่ 200 กรัม</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> <strong>เลือกรสชาติได้</strong></li>
+                            <li class="flex items-center gap-2 text-sm text-gray-400 pl-6">เขียว/ชมพู/แดง/น้ำตาล</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://line.me/ti/p/~yourid" target="_blank" class="block w-full py-3 rounded-lg border-2 border-brand-600 text-brand-600 font-bold text-center hover:bg-brand-50 transition">
+                            สั่งซื้อ 1 ห่อ
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 (Best Seller) -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 transform md:-translate-y-4 border-2 border-brand-500 flex flex-col relative">
+                    <div class="absolute top-0 right-0 bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-bl-xl z-10">
+                        ขายดีที่สุด 🏆
+                    </div>
+                    <div class="h-48 bg-gray-200 relative">
+                         <img src="https://images.unsplash.com/photo-1631157211612-8454923e1a03?auto=format&fit=crop&w=600&q=80" alt="ชุดครอบครัว" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-800">โปร 3 ห่อ 100</h3>
+                        <p class="text-gray-500 mb-4">ชุดสุดคุ้ม อิ่มทั้งบ้าน</p>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-3xl font-bold text-brand-600">100.-</span>
+                            <span class="text-gray-400 line-through">105.-</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> <strong>ประหยัดทันที 5 บาท</strong></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> <strong>คละได้ครบทุกรสชาติ</strong></li>
+                            <li class="flex items-center gap-2 text-sm text-gray-400 pl-6">ระบุสีซองที่ต้องการได้เลย</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://line.me/ti/p/~yourid" target="_blank" class="block w-full py-3 rounded-lg bg-brand-600 text-white font-bold text-center hover:bg-brand-700 transition shadow-lg">
+                            สั่งโปร 3 ห่อ 100.-
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col">
+                    <div class="h-48 bg-gray-200 relative">
+                        <img src="https://images.unsplash.com/photo-1607301405801-29fc7243b654?auto=format&fit=crop&w=600&q=80" alt="ชุดตุนเสบียง" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-800">ชุดตุนเสบียง (1 โหล)</h3>
+                        <p class="text-gray-500 mb-4">ซื้อเยอะ คุ้มกว่า มีติดบ้านไว้อุ่นใจ</p>
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-3xl font-bold text-brand-600">350.-</span>
+                            <span class="text-sm font-bold text-green-600 bg-green-100 px-2 py-1 rounded">ส่งฟรี!</span>
+                        </div>
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> เฉลี่ยห่อละ 29 บาท</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> จัดส่งฟรีทั่วประเทศ</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" size="16" class="text-green-500"></i> <strong>คละรสได้ไม่อั้น</strong></li>
+                        </ul>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://line.me/ti/p/~yourid" target="_blank" class="block w-full py-3 rounded-lg border-2 border-brand-600 text-brand-600 font-bold text-center hover:bg-brand-50 transition">
+                            สั่งซื้อ 1 โหล
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Cook -->
+    <section class="py-16 bg-white text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="md:w-1/3">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-brand-900">ทำง่ายๆ เพียง 3 ขั้นตอน</h2>
+                    <p class="text-brand-200 mb-8">ไม่ต้องเป็นเชฟก็ทำอร่อยได้ แค่มีกระทะใบเดียว</p>
+                    <a href="#products" class="inline-block bg-white text-brand-900 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition">
+                        สั่งไปลองทำเลย
+                    </a>
+                </div>
+                
+                <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- Step 1 -->
+                    <div class="bg-brand-800 p-6 rounded-xl border border-brand-700 relative">
+                        <div class="absolute -top-4 -right-4 bg-brand-500 w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-lg">1</div>
+                        <i data-lucide="chef-hat" class="mb-4 text-brand-300"></i>
+                        <h4 class="font-bold text-xl mb-2">ผัดซอส</h4>
+                        <p class="text-sm text-brand-100">เทน้ำซอสลงกระทะ ผัดให้หอม (เติมเนื้อสัตว์ตามชอบตอนนี้)</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-brand-800 p-6 rounded-xl border border-brand-700 relative">
+                        <div class="absolute -top-4 -right-4 bg-brand-500 w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-lg">2</div>
+                        <i data-lucide="droplets" class="mb-4 text-brand-300"></i>
+                        <h4 class="font-bold text-xl mb-2">ใส่เส้น & น้ำ</h4>
+                        <p class="text-sm text-brand-100">เติมน้ำเปล่า 1 แก้ว ใส่เส้นหมี่ลงไป ผัดจนน้ำแห้งซึมเข้าเส้น</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-brand-800 p-6 rounded-xl border border-brand-700 relative">
+                        <div class="absolute -top-4 -right-4 bg-brand-500 w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-lg">3</div>
+                        <i data-lucide="utensils" class="mb-4 text-brand-300"></i>
+                        <h4 class="font-bold text-xl mb-2">พร้อมเสิร์ฟ</h4>
+                        <p class="text-sm text-brand-100">ใส่ไข่ ใส่ผักตามชอบ ตักใส่จานพร้อมรับประทาน!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review / Testimonials (Optional) -->
+
+
+    <!-- CTA / Contact Footer -->
+    <section id="contact" class="bg-brand-900 py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl font-bold text-white mb-6">พร้อมรับความอร่อยหรือยัง?</h2>
+            <p class="text-brand-200 text-xl mb-10 max-w-2xl mx-auto">สั่งซื้อง่ายๆ ผ่าน LINE หรือ Facebook จัดส่งด่วนทั่วประเทศ มีบริการเก็บเงินปลายทาง</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#" class="bg-[#06C755] hover:bg-[#05b64d] text-white px-8 py-4 rounded-full text-xl font-bold transition shadow-lg flex items-center justify-center gap-3">
+                    <i data-lucide="message-circle"></i> ทัก LINE สั่งเลย
+                </a>
+                <a href="#" class="bg-[#1877F2] hover:bg-[#166fe5] text-white px-8 py-4 rounded-full text-xl font-bold transition shadow-lg flex items-center justify-center gap-3">
+                    <i data-lucide="facebook"></i> Facebook Page
+                </a>
+            </div>
+
+            <div class="mt-12 text-brand-300">
+                <p>📞 เบอร์โทรศัพท์: 08x-xxx-xxxx (คุณปารณีย์)</p>
+                <p class="mt-2">📍 ร้านอยู่ที่ อ.เมือง จ.นครราชสีมา</p>
+            </div>
+        </div>
+        
+        <!-- Decorative Circles Footer -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-600 opacity-20 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl"></div>
+    </section>
+
+    <footer class="bg-brand-950 text-brand-200 py-6 text-center text-sm">
+        <div class="container mx-auto">
+            <p>© 2023 ปารณีย์หมี่โคราช. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Smooth Scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return; // Skip if link is just "#"
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
